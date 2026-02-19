@@ -21,10 +21,10 @@ export interface WeatherResponse {
 @Injectable({ providedIn: 'root' })
 export class WeatherService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl =
-    'https://api.open-meteo.com/v1/forecast?latitude=51.0&longitude=10.0&hourly=temperature_2m';
+  private readonly baseUrl = 'https://api.open-meteo.com/v1/forecast';
 
-  getHourlyForecast(): Observable<WeatherResponse> {
-    return this.http.get<WeatherResponse>(this.apiUrl);
+  getHourlyForecast(latitude: number, longitude: number): Observable<WeatherResponse> {
+    const url = `${this.baseUrl}?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m`;
+    return this.http.get<WeatherResponse>(url);
   }
 }

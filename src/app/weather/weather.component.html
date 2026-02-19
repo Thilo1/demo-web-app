@@ -1,5 +1,19 @@
 <section class="weather-container">
-  <h2>🌤️ Stündliche Wettervorhersage (Lat 51.0, Lon 10.0)</h2>
+  <h2>🌤️ Stündliche Wettervorhersage</h2>
+
+  <form class="input-row" (ngSubmit)="fetchWeather()">
+    <label>
+      Breitengrad
+      <input type="number" step="0.01" min="-90" max="90"
+             [ngModel]="latitude()" (ngModelChange)="latitude.set($event)" name="lat" />
+    </label>
+    <label>
+      Längengrad
+      <input type="number" step="0.01" min="-180" max="180"
+             [ngModel]="longitude()" (ngModelChange)="longitude.set($event)" name="lon" />
+    </label>
+    <button type="submit">Abfragen</button>
+  </form>
 
   @if (loading()) {
     <p class="info">Wetterdaten werden geladen…</p>
@@ -9,7 +23,7 @@
     <p class="error">{{ err }}</p>
   }
 
-  @if (!loading() && !error()) {
+  @if (loaded() && !loading() && !error()) {
     <div class="table-wrapper">
       <table>
         <thead>
