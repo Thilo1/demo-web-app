@@ -1,0 +1,35 @@
+<section class="weather-container">
+  <h2>🌤️ Stündliche Wettervorhersage (Lat 51.0, Lon 10.0)</h2>
+
+  @if (loading()) {
+    <p class="info">Wetterdaten werden geladen…</p>
+  }
+
+  @if (error(); as err) {
+    <p class="error">{{ err }}</p>
+  }
+
+  @if (!loading() && !error()) {
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Zeitpunkt</th>
+            <th>Temperatur ({{ unit() }})</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (entry of forecast(); track entry.time) {
+            <tr>
+              <td>{{ entry.time | date:'dd.MM.yyyy HH:mm' }}</td>
+              <td [class.cold]="entry.temperature < 0"
+                  [class.warm]="entry.temperature >= 20">
+                {{ entry.temperature | number:'1.1-1' }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
